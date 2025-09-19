@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testeur d'APIs IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Testeur d'APIs IA</h1>
+        <form id="api-form" enctype="multipart/form-data">
+            <label for="model">Choisir le modèle :</label>
+            <select name="model" id="model" required {% if lock_model %}disabled{% endif %}>
+                <option value="resume_screen" {% if selected_model=='resume_screen' %}selected{% endif %}>Screening CV</option>
+                <option value="candidate_priority" {% if selected_model=='candidate_priority' %}selected{% endif %}>Priorité Candidat</option>
+                <option value="job_fit" {% if selected_model=='job_fit' %}selected{% endif %}>Job Fit</option>
+                <option value="salary" {% if selected_model=='salary' %}selected{% endif %}>Prédiction Salaire</option>
+            </select>
+            {% if lock_model %}
+            <input type="hidden" name="model" value="{{ selected_model }}">
+            {% endif %}
+            <label for="input">Entrée (texte ou JSON) :</label>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <textarea name="input" id="input" rows="5" placeholder="Collez ici le texte ou les données à tester..." required style="flex:1;"></textarea>
+                <button type="button" id="fill-example" style="height: 40px;">Exemple</button>
+            </div>
+            <button type="submit">Tester l'API</button>
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
